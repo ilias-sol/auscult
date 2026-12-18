@@ -148,7 +148,11 @@ export async function startDemo(loop=false){
   bar.querySelector('span').textContent=rec.recorded+' · '+by
   document.body.append(bar);document.body.classList.add('demo')
   $('providerName').textContent=by
-  const exit=()=>location.assign(location.pathname+'?lab')
+  // Hosted as plain files there is no server behind the lab, so the way out is hidden.
+  let lab=false
+  $('demoExit').hidden=true
+  fetch('/api/status').then(r=>{lab=r.ok;$('demoExit').hidden=!lab}).catch(()=>{})
+  const exit=()=>{if(lab)location.assign(location.pathname+'?lab')}
   const toggle=()=>{paused=!paused;$('demoPause').textContent=paused?'Resume':'Pause'}
   $('demoPause').onclick=toggle;$('demoNext').onclick=()=>{rush=true};$('demoExit').onclick=exit
   $('dialog').addEventListener('cancel',exit)
