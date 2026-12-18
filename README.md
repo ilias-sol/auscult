@@ -127,7 +127,6 @@ We focus on pumps and fans because those are the machines we have real recording
 
 - The twin, rack, rail and site results use simulations we wrote. They say nothing about real equipment.
 - The twin and the hidden site share one sound model, so the loop only has to find parameters, not missing physics. The investigation uses the twin's fitted speeds. Blade counts and loudness are not carried over.
-- Grok 4.7 is the only model. One answer took 23 to 44 s under load, so the live limit is 45 s (`AUSCULT_TIMEOUT`). After a timeout the app uses local rules and says so.
 - Monitoring runs on simulated weeks. No physical sensor is connected, and one script with one seed gives no false-alarm rate.
 - Thresholds are fixed and not calibrated on independent data. A single microphone channel cannot locate a part.
 - Runs live in server memory, up to twelve. At most 24 model calls per server process (`AUSCULT_CALLS`).
