@@ -1,0 +1,105 @@
+/* Progress track, locked-plan seal, group tests and reveal. Every state shown comes from the run record. */
+.track{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);margin:0;padding:2px 0 0}
+.track li{position:relative;display:grid;justify-items:center;gap:6px;font-size:13px;color:var(--dim)}
+.track li+li:before{content:"";position:absolute;top:11px;right:calc(50% + 15px);width:calc(100% - 30px);height:2px;background:var(--line)}
+.track i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);background:var(--paper)}
+.track i svg{width:13px;height:13px;stroke-width:2.6}
+.track .done,.track .active{color:var(--ink)}
+.track .done i{background:var(--mint);border-color:var(--mint);color:#fff}
+.track li.done:before,.track li.active:before{background:var(--mint)}
+.track .active{font-weight:640}
+.track .active i{border-color:var(--orange)}
+.track .active i:after{content:"";width:8px;height:8px;border-radius:50%;background:var(--orange);animation:beat 1.1s ease-in-out infinite alternate}
+@keyframes beat{from{transform:scale(.55)}to{transform:scale(1.15)}}
+.seal{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin-top:12px;font-size:13px;color:var(--soft)}
+.seal .icon{width:15px;height:15px;color:var(--mint)}
+.seal b{color:var(--ink);font-weight:620}
+.seal code{font:12px var(--mono);color:var(--ink);background:var(--sheet);padding:3px 7px;border-radius:3px}
+.pinned{position:sticky;top:0;z-index:1;background:var(--paper);padding-bottom:12px;border-bottom:1px solid var(--line)}
+.pinned+.timeline{margin-top:0;border-top:0}
+.step{animation:arrive .25s ease-out}
+.step:not(:last-child){animation:none}
+@keyframes arrive{from{opacity:0;transform:translateY(6px)}}
+.probes{margin-top:20px;overflow:visible}
+.probes h3{margin-bottom:8px}
+.probe{display:grid;grid-template-columns:48px auto 1fr;gap:2px 14px;width:100%;padding:10px 12px;text-align:left;justify-content:start}
+.probe+.probe{margin-top:8px}
+.probeName{font-weight:620}
+.probeDrop{justify-self:end;font-size:16px;font-weight:650;font-variant-numeric:tabular-nums}
+.probeSays{grid-column:2/-1;font-size:13px;font-weight:450;color:var(--soft);white-space:normal}
+.probe[aria-pressed=true]{border-color:var(--ink);background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chips b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;font-size:12px;font-weight:650;border:2px solid var(--ink)}
+.chips .on{background:var(--ink);color:#fff}
+.chips .off{color:var(--ink);border-style:dashed}
+.chips .out{border-color:transparent;color:var(--dim);text-decoration:line-through}
+.probeNote{margin-top:8px;font-size:12px}
+.compare{display:grid;grid-template-columns:1fr 1fr;margin-top:14px;border:1px solid var(--ink);border-radius:4px;overflow:hidden;color:var(--ink)}
+.compare>div{padding:12px 14px;display:grid;align-content:start;gap:3px}
+.compare>div+div{border-left:1px solid var(--line)}
+.compare span{font-size:12px;color:var(--soft)}
+.compare b{font-size:16px;font-weight:620;letter-spacing:-.02em;line-height:1.3}
+.compare small{font:11px var(--mono);color:var(--soft);overflow-wrap:anywhere}
+.compare p{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:10px 14px;color:#fff;font-size:14px;font-weight:560;background:var(--mint)}
+.compare.miss p{background:var(--amber)}
+.compare.abstain p{background:var(--soft)}
+#replayResult:not(:empty){padding:13px 15px;border-radius:4px;background:var(--mint);color:#fff;font-size:15px;font-weight:560}
+#replayResult.warn{background:var(--amber);color:#fff}
+.pin.muted{background:var(--paper);color:var(--soft);text-decoration:line-through}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+/* Autonomous demo: captions replace the controls, so the investigation gets the full height. */
+#demoBar{position:fixed;inset:auto 0 0;z-index:2147483647;height:92px;display:flex;align-items:center;gap:10px;padding:0 var(--pad);background:var(--ink);color:#fff;border:0;margin:0}
+#demoBar div{display:grid;gap:3px;padding-right:24px;margin-right:14px;border-right:1px solid #56605c;white-space:nowrap}
+#demoBar div b{font-size:14px;font-weight:620}
+#demoBar div span{font-size:12px;color:#c3c9c4}
+#demoBar p{flex:1;font-size:clamp(18px,1.75vw,30px);font-weight:560;letter-spacing:-.02em;line-height:1.25;color:#fff}
+#demoBar button{border-color:#6c7672;color:#fff}
+#demoBar button:hover{background:#39423f}
+.demo #dock,.demo footer,.demo a.button[download]{display:none}
+.demo .desk{height:calc(100dvh - 74px - 92px)}
+.demo dialog{margin-block:24px auto;max-height:calc(100dvh - 140px)}
+.tapped{outline:3px solid var(--orange)!important;outline-offset:3px}
+#demo{color:var(--ink);border:1px solid var(--ink)}
+@media(max-height:840px) and (min-width:951px){.demo .desk{height:calc(100dvh - 58px - 92px)}}
+@media(max-width:950px){.demo .desk{height:auto;padding-bottom:130px}#demoBar{height:auto;flex-wrap:wrap;padding-block:10px}#demoBar p{order:-1;flex-basis:100%}#demo span{display:none}}
+/* Twin refinement */
+.loop,.loop ol,.theories{list-style:none;margin:0;padding:0}
+.loop{display:grid;grid-template-columns:auto 1fr auto auto;gap:8px;align-items:stretch}
+.loop li{display:grid;align-content:center;gap:2px;padding:7px 8px;border:1px solid var(--line);border-radius:4px;color:var(--dim)}
+.loop b{font-size:13px;font-weight:620;white-space:nowrap}
+.loop span{font-size:11.5px;white-space:nowrap}
+.loop .done{border-color:var(--mint);color:var(--ink)}
+.loop .cycle{position:relative;padding:6px;gap:5px;color:var(--ink)}
+.loop .cycle.active{border:2px solid var(--orange)}
+.loop .cycle ol{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.loop .cycle ol li{border:0;background:var(--sheet);padding:4px 6px;color:var(--ink)}
+.loop .cycle ol li b{font-size:12px}.loop .cycle ol li span{display:none}
+.loop em{font-style:normal;font-size:12px;color:var(--soft)}
+.refineCharts{display:grid;gap:12px;margin-top:16px}
+.refineCharts svg{width:100%;height:auto;font:12px Inter,Arial,sans-serif;font-variant-numeric:tabular-nums;overflow:visible}
+.theories{margin-top:14px;border-top:1px solid var(--line)}
+.theories li{display:grid;grid-template-columns:18px 1fr auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+.theories li>span{color:var(--soft)}
+.theories b{font-weight:620;line-height:1.4}
+.theories p{font-size:13px;line-height:1.45}
+.theories em{font-style:normal;font-weight:620;text-align:right;color:var(--soft)}
+.theories .kept em{color:var(--mint)}
+.theories small{display:block;font-size:12px;font-weight:450;color:var(--soft)}
+.truth{margin:4px 0 0;font:13px Inter,Arial,sans-serif;font-variant-numeric:tabular-nums}
+.truth td,.truth th{padding:6px 4px}
+.sheet{font:13px Inter,Arial,sans-serif;margin:8px 0}
+.sheet td,.sheet th{text-align:left;padding:5px 6px 5px 0}
+.sheet input,.sheet select,.roomRow input{width:100%;min-height:36px;border:1px solid #c8cbc5;border-radius:4px;background:#fff;padding:0 10px;font-size:14px}
+.sheet select{padding-right:26px}
+.roomRow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.roomRow label{display:grid;gap:5px}
+@media(max-width:600px){.loop{grid-template-columns:1fr 1fr}.loop .cycle{grid-column:1/-1;order:-1}}
+
+/* The agent drives the recorded run, so a visitor sees no input controls. */
+.demo #assets,.demo #history,.demo #demo,.demo #provider .icon,.demo .toptools,.demo #editSite,.demo #layout,.demo #close{display:none}
+.demo #provider{pointer-events:none;border:0;font-size:15px}
+.tapped{transition:outline-color .2s}
+dialog.wide{width:min(1040px,94%)}
+.wide img{display:block;width:100%;max-height:calc(100dvh - 250px);object-fit:contain}
+.demo dialog[open]{position:fixed;inset:24px 0 auto;margin:0 auto;z-index:40;box-shadow:0 0 0 100vmax #111b20a8}
+.watching .pin:not(.machine):before{animation:beat .6s ease-in-out infinite alternate}
