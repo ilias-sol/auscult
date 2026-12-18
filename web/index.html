@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auscult · Acoustic lab</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/challenge.css">
+<link rel="stylesheet" href="/story.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 42 36" width="38" height="34" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" aria-hidden="true"><path d="M3 19v-2m6 8V11m6 21L19 4m3 13 3 12m5-18v14m6-10v6"/></svg>Auscult</div>
+  <nav aria-label="Select equipment" id="assets">
+    <button data-asset="plant"><i data-i="boxes"></i>Machine room</button>
+    <button data-asset="pump" aria-pressed="true"><i data-i="gauge"></i>Pump</button>
+    <button data-asset="fan"><i data-i="fan"></i>Fan</button>
+    <button data-asset="custom"><i data-i="mic"></i>My audio</button>
+  </nav>
+  <div class="grow"></div>
+  <button class="ghost" id="demo"><i data-i="play"></i><span>Autonomous demo</span></button>
+  <button class="ghost" id="history" aria-label="Run history"><i data-i="history"></i><span>Runs</span><b id="historyCount">0</b></button>
+  <button class="ghost" id="provider"><span class="dot"></span><span id="providerName">Grok planner</span><i data-i="chevron-down"></i></button>
+</header>
+<main>
+  <div class="desk">
+    <div class="left">
+      <section id="stage">
+        <div id="viewport"><canvas aria-label="Interactive equipment model"></canvas></div>
+        <div class="stageTitle"><div class="eyebrow" id="assetType">Field recording</div>
+        <h1 id="title">Centrifugal pump</h1><div id="subtitle"></div></div>
+        <div class="toptools">
+          <button class="square" id="explode" title="Exploded view" aria-label="Exploded view"><i data-i="boxes"></i></button>
+          <button class="square" id="reset" title="Reset view" aria-label="Reset view"><i data-i="rotate-ccw"></i></button>
+          <button class="square" id="full" title="Expand model" aria-label="Expand model"><i data-i="expand"></i></button>
+        </div>
+        <div class="base"><span id="modelNote">Representative model</span><span><i data-i="orbit"></i>Drag to orbit</span></div>
+      </section>
+      <section class="signal">
+        <div class="row"><i data-i="audio-lines"></i><h2>Acoustic signal</h2><div class="grow"></div>
+          <select id="clips" aria-label="Recording"></select>
+          <div class="segments"><button id="waveTab" aria-pressed="true" title="Waveform" aria-label="Waveform"><i data-i="activity"></i></button><button id="freqTab" title="Spectrum" aria-label="Spectrum"><i data-i="chart-column"></i></button></div>
+        </div>
+        <div class="trace">
+          <canvas id="wave" aria-label="Audio trace"></canvas><div id="empty"></div>
+          <input type="range" min="0" max="1000" value="0" id="seek" aria-label="Seek audio">
+        </div>
+        <div class="row playbar">
+          <button id="play" aria-label="Play recording"><i data-i="play"></i></button>
+          <span id="time">0.0 / 0.0 s</span><span id="audioInfo"></span><div class="grow"></div>
+          <i data-i="volume-2"></i><input aria-label="Volume" id="vol" type="range" min="0" max="100" value="60">
+        </div>
+      </section>
+    </div>
+    <section class="agent">
+      <div class="agentHeader row"><h2>Investigation</h2><div class="grow"></div><span class="pill" id="state">Ready</span></div>
+      <div id="feed" aria-live="polite"></div>
+      <div id="dock">
+        <form id="site"><label for="note" class="label">Site brief</label><textarea id="note" rows="2" maxlength="800" aria-label="Describe equipment or constraints" placeholder="Try “Four pumps, two fans and three microphones”"></textarea>
+          <button id="send" type="submit" class="square" title="Configure site" aria-label="Configure site"><i data-i="arrow-up"></i></button></form>
+        <div id="options"></div>
+        <button id="run" class="primary">Start investigation<i data-i="arrow-right"></i></button>
+      </div>
+    </section>
+  </div>
+  <footer><span id="source"></span><span>Experimental · Human review required</span></footer>
+</main>
+<dialog id="dialog"><div class="row"><h2 id="modalTitle"></h2><div class="grow"></div><button id="close" class="square" aria-label="Close"><i data-i="x"></i></button></div><div id="modalBody"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="app.js"></script>
+</body></html>

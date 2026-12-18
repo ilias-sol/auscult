@@ -1,0 +1,383 @@
+{
+ "provider": "local",
+ "seed": 4100,
+ "story": {
+  "drift": 7,
+  "wear": 14,
+  "repair": 21,
+  "machine": "pump3"
+ },
+ "limit": 1.32,
+ "mics": 3,
+ "weeks": [
+  {
+   "week": 1,
+   "error": 1.2,
+   "rise": {
+    "pump1": -1.8,
+    "pump2": 4.0,
+    "pump3": 4.0,
+    "pump4": -0.4,
+    "fan1": -0.8,
+    "fan2": 1.4
+   },
+   "twin": 1
+  },
+  {
+   "week": 2,
+   "error": 1.17,
+   "rise": {
+    "pump1": 1.4,
+    "pump2": 1.7,
+    "pump3": 1.7,
+    "pump4": 0.4,
+    "fan1": 2.0,
+    "fan2": 2.5
+   },
+   "twin": 1
+  },
+  {
+   "week": 3,
+   "error": 1.23,
+   "rise": {
+    "pump1": 0.9,
+    "pump2": -1.1,
+    "pump3": -1.2,
+    "pump4": 2.4,
+    "fan1": 1.3,
+    "fan2": 1.5
+   },
+   "twin": 1
+  },
+  {
+   "week": 4,
+   "error": 1.17,
+   "rise": {
+    "pump1": -1.1,
+    "pump2": 0.1,
+    "pump3": -0.0,
+    "pump4": 0.4,
+    "fan1": 0.4,
+    "fan2": 2.6
+   },
+   "twin": 1
+  },
+  {
+   "week": 5,
+   "error": 1.25,
+   "rise": {
+    "pump1": 0.8,
+    "pump2": 0.6,
+    "pump3": -1.7,
+    "pump4": -0.3,
+    "fan1": -1.3,
+    "fan2": 2.2
+   },
+   "twin": 1
+  },
+  {
+   "week": 6,
+   "error": 1.16,
+   "rise": {
+    "pump1": 1.4,
+    "pump2": 1.0,
+    "pump3": 0.9,
+    "pump4": 2.1,
+    "fan1": -0.1,
+    "fan2": 2.0
+   },
+   "twin": 1
+  },
+  {
+   "week": 7,
+   "error": 2.85,
+   "rise": {
+    "pump1": 1.5,
+    "pump2": 0.8,
+    "pump3": -2.0,
+    "pump4": 3.2,
+    "fan1": -1.4,
+    "fan2": -0.6
+   },
+   "twin": 1
+  },
+  {
+   "week": 8,
+   "error": 2.82,
+   "rise": {
+    "pump1": 0.9,
+    "pump2": -0.6,
+    "pump3": -0.7,
+    "pump4": -0.4,
+    "fan1": -0.8,
+    "fan2": 2.8
+   },
+   "twin": 1
+  },
+  {
+   "week": 9,
+   "error": 1.25,
+   "rise": {
+    "pump1": 1.7,
+    "pump2": -2.7,
+    "pump3": -2.7,
+    "pump4": -1.5,
+    "fan1": 0.3,
+    "fan2": -1.5
+   },
+   "twin": 2
+  },
+  {
+   "week": 10,
+   "error": 1.2,
+   "rise": {
+    "pump1": 1.9,
+    "pump2": 1.5,
+    "pump3": 2.4,
+    "pump4": 1.6,
+    "fan1": 0.3,
+    "fan2": -0.0
+   },
+   "twin": 2
+  },
+  {
+   "week": 11,
+   "error": 1.26,
+   "rise": {
+    "pump1": -1.3,
+    "pump2": -1.5,
+    "pump3": -1.7,
+    "pump4": 1.1,
+    "fan1": 2.2,
+    "fan2": -1.4
+   },
+   "twin": 2
+  },
+  {
+   "week": 12,
+   "error": 1.14,
+   "rise": {
+    "pump1": -0.8,
+    "pump2": 1.6,
+    "pump3": 1.6,
+    "pump4": 1.5,
+    "fan1": -1.0,
+    "fan2": 2.2
+   },
+   "twin": 2
+  },
+  {
+   "week": 13,
+   "error": 1.18,
+   "rise": {
+    "pump1": -2.7,
+    "pump2": -0.2,
+    "pump3": -0.2,
+    "pump4": 1.8,
+    "fan1": 3.3,
+    "fan2": 1.7
+   },
+   "twin": 2
+  },
+  {
+   "week": 14,
+   "error": 1.28,
+   "rise": {
+    "pump1": 0.3,
+    "pump2": 7.1,
+    "pump3": 7.0,
+    "pump4": -1.2,
+    "fan1": -0.6,
+    "fan2": 0.7
+   },
+   "twin": 2
+  },
+  {
+   "week": 15,
+   "error": 1.33,
+   "rise": {
+    "pump1": 1.4,
+    "pump2": 17.0,
+    "pump3": 17.0,
+    "pump4": 3.2,
+    "fan1": 1.1,
+    "fan2": -2.5
+   },
+   "twin": 2
+  },
+  {
+   "week": 16,
+   "error": 1.39,
+   "rise": {
+    "pump1": 2.5,
+    "pump2": 19.3,
+    "pump3": 19.2,
+    "pump4": 2.0,
+    "fan1": 1.3,
+    "fan2": -1.8
+   },
+   "twin": 2
+  },
+  {
+   "week": 17,
+   "error": 1.53,
+   "rise": {
+    "pump1": 5.9,
+    "pump2": 22.1,
+    "pump3": 22.0,
+    "pump4": -0.2,
+    "fan1": -1.7,
+    "fan2": -1.9
+   },
+   "twin": 2
+  },
+  {
+   "week": 18,
+   "error": 1.74,
+   "rise": {
+    "pump1": 8.5,
+    "pump2": 22.7,
+    "pump3": 22.7,
+    "pump4": 2.9,
+    "fan1": -0.9,
+    "fan2": 0.0
+   },
+   "twin": 2
+  },
+  {
+   "week": 19,
+   "error": 1.82,
+   "rise": {
+    "pump1": 8.7,
+    "pump2": 24.6,
+    "pump3": 24.7,
+    "pump4": 7.8,
+    "fan1": 3.3,
+    "fan2": 1.8
+   },
+   "twin": 2
+  },
+  {
+   "week": 20,
+   "error": 1.98,
+   "rise": {
+    "pump1": 12.0,
+    "pump2": 25.8,
+    "pump3": 25.4,
+    "pump4": 8.4,
+    "fan1": -0.7,
+    "fan2": -0.3
+   },
+   "twin": 2
+  },
+  {
+   "week": 21,
+   "error": 1.13,
+   "rise": {
+    "pump1": 0.5,
+    "pump2": -0.7,
+    "pump3": -0.5,
+    "pump4": 2.2,
+    "fan1": 2.0,
+    "fan2": 1.9
+   },
+   "twin": 2
+  },
+  {
+   "week": 22,
+   "error": 1.31,
+   "rise": {
+    "pump1": 0.9,
+    "pump2": 0.4,
+    "pump3": 0.4,
+    "pump4": 1.5,
+    "fan1": 0.4,
+    "fan2": 1.1
+   },
+   "twin": 2
+  },
+  {
+   "week": 23,
+   "error": 1.24,
+   "rise": {
+    "pump1": -0.1,
+    "pump2": 0.7,
+    "pump3": 0.5,
+    "pump4": -2.6,
+    "fan1": 1.0,
+    "fan2": 1.9
+   },
+   "twin": 2
+  },
+  {
+   "week": 24,
+   "error": 1.14,
+   "rise": {
+    "pump1": 0.9,
+    "pump2": 1.4,
+    "pump3": 1.4,
+    "pump4": -1.9,
+    "fan1": 0.3,
+    "fan2": -0.4
+   },
+   "twin": 2
+  },
+  {
+   "week": 25,
+   "error": 1.25,
+   "rise": {
+    "pump1": 2.5,
+    "pump2": -0.2,
+    "pump3": -0.7,
+    "pump4": 1.2,
+    "fan1": 2.8,
+    "fan2": 1.3
+   },
+   "twin": 2
+  },
+  {
+   "week": 26,
+   "error": 1.24,
+   "rise": {
+    "pump1": 2.5,
+    "pump2": 0.2,
+    "pump3": 0.2,
+    "pump4": -1.0,
+    "fan1": 0.3,
+    "fan2": 2.7
+   },
+   "twin": 2
+  }
+ ],
+ "log": [
+  {
+   "week": 0,
+   "kind": "commission",
+   "text": "Twin 1 adopted at 1.21 dB, limit 1.29 dB"
+  },
+  {
+   "week": 8,
+   "kind": "update",
+   "text": "Drift explained. Twin 2 adopted at 1.23 dB"
+  },
+  {
+   "week": 15,
+   "kind": "case",
+   "text": "Bearing line up 17 dB, loudest for pump2. Similar pumps overlap, so this is only a hint. Twin frozen"
+  },
+  {
+   "week": 15,
+   "kind": "verdict",
+   "text": "Investigation ran by itself. Pump3 supported, plan fea339b0",
+   "status": "supported",
+   "id": "pump3",
+   "detail": "Median drop at 73.6 Hz modulation was 22.0 dB. Control changed by 0.3 dB. 3/3 pairs passed.",
+   "plan_sha256": "fea339b0257c604efd864d6667f56b4fac4741d990c638bdb9d4e9103de28a85"
+  },
+  {
+   "week": 21,
+   "kind": "close",
+   "text": "Bearing line back to its commissioning level. Case closed, learning resumes"
+  }
+ ]
+}

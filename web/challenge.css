@@ -1,0 +1,27 @@
+#challenge{margin-top:18px;padding-top:16px;border-top:1px solid var(--ink);overflow:visible}
+#challengeOpen{border-color:var(--ink)}
+#challengeOpen[aria-expanded=true]{background:var(--ink);color:var(--paper)}
+#challenge>h3{font-size:16px;font-weight:550;letter-spacing:-.4px;margin-bottom:12px}
+.chSpeeds{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.chSpeeds button{flex-direction:column;gap:2px;min-height:50px;padding:6px 4px;border:0;border-radius:0}
+.chSpeeds button+button{border-left:1px solid var(--line)}
+.chSpeeds button:focus-visible{outline-offset:-3px}
+.chSpeeds b{font-weight:640;font-size:17px}
+.chSpeeds span{font:12px var(--mono);color:var(--soft)}
+.chSpeeds button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.chSpeeds button[aria-pressed=true] span{color:#cfd1cb}
+.chClaims{margin:12px 0;font-size:13px;line-height:1.5}
+.chClaims div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.chClaims dt{color:var(--soft)}
+.chClaims dd{margin:0}
+#chFigure{margin:0 0 12px}
+#chFigure svg{width:100%;max-width:600px;height:auto;font:12px Inter,Arial,sans-serif;font-variant-numeric:tabular-nums}
+#chFigure .halo{paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round}
+#chStatus:not(:empty),#chCheck:not(:empty){margin-top:10px}
+#chCheck{color:var(--mint)}
+#chStatus.warn,#chCheck.warn{color:var(--amber)}
+#challenge .result h3{font-size:20px;letter-spacing:-.6px}
+#challenge .chNote{font-size:12px}
+#challenge ul{margin:10px 0 0;padding-left:18px;font-size:13px;line-height:1.55;color:var(--soft)}
+#challenge li+li{margin-top:4px}
+@media(max-width:600px){.chClaims div{grid-template-columns:1fr;gap:1px}}
